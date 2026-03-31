@@ -5,5 +5,17 @@
 import { AppRegistry } from 'react-native';
 import App from './App';
 import { name as appName } from './app.json';
+import { Provider } from "react-redux";
+import { store } from './src/store/store';
+import { getMessaging } from '@react-native-firebase/messaging';
 
-AppRegistry.registerComponent(appName, () => App);
+getMessaging().setBackgroundMessageHandler(async remoteMessage => {
+    console.log('Background message:', JSON.stringify(remoteMessage));
+});
+
+const RNRedux = () => (
+    <Provider store={store}>
+        <App />
+    </Provider>
+)
+AppRegistry.registerComponent(appName, () => RNRedux);
